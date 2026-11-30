@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Lik: Azərbaycan dilində proqramlaşdırma dili. Brauzerdə yaz, işə sal, JavaScript qarşılığına bax." />
+    <title>Lik redaktoru</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/stil.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="logo" href="https://github.com/arifliaykhan2-ops/Lik-Programming-language" target="_blank" rel="noopener" title="Lik haqqında (GitHub)">
+        <span class="logo-mark">ə</span><span class="logo-name">Lik</span>
+      </a>
+      <label class="examples">
+        <span class="visually-hidden">Nümunələr</span>
+        <select id="numuneler" aria-label="Nümunə proqramlar">
+          <option value="">Nümunələr…</option>
+        </select>
+      </label>
+      <span class="spacer"></span>
+      <button id="paylas" class="btn ghost" type="button" title="Proqramın linkini köçür">Paylaş</button>
+      <button id="dayandir" class="btn stop" type="button" hidden>■ Dayandır</button>
+      <button id="islet" class="btn run" type="button" title="Ctrl + Enter">▶ İşə sal</button>
+    </header>
+
+    <main class="panes">
+      <section class="pane code-pane" aria-label="Kod">
+        <div id="redaktor" class="editor"></div>
+        <div class="letters" role="toolbar" aria-label="Azərbaycan hərfləri">
+          <span class="letters-hint">Hərflər: <kbd>e</kbd>+<kbd>`</kbd> → ə</span>
+        </div>
+        <div id="veziyyet" class="status ok" role="status" aria-live="polite">Xəta yoxdur</div>
+      </section>
+
+      <section class="pane side-pane">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tab-ekran" aria-selected="true" aria-controls="ekran">Ekran</button>
+          <button class="tab" role="tab" id="tab-js" aria-selected="false" aria-controls="js">JavaScript</button>
+          <span class="spacer"></span>
+          <button id="temizle" class="btn small ghost" type="button" title="Ekranı təmizlə">Təmizlə</button>
+        </div>
+        <div id="ekran" class="console" role="tabpanel" aria-labelledby="tab-ekran" aria-live="polite">
+          <p class="console-note">Proqramı işə salmaq üçün <b>▶ İşə sal</b> düyməsini bas.</p>
+        </div>
+        <div id="js" class="js-view" role="tabpanel" aria-labelledby="tab-js" hidden></div>
+      </section>
+    </main>
+
+    <div id="bildiris" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

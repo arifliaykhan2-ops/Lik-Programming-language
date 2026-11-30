@@ -5,6 +5,7 @@
 export class LikRuntimeError extends Error {
   code: string;
   hint: string;
+  loop = 0; // X405: id of the loop that did not stop (1-based)
 
   constructor(code: string, message: string, hint = "") {
     super(message);
@@ -12,6 +13,16 @@ export class LikRuntimeError extends Error {
     this.code = code;
     this.hint = hint;
   }
+}
+
+// ---------- loop guard (online editor, X405) ----------
+
+export const DÖVR_HƏDDİ = 100_000;
+
+export function dayanmayanDövr(id: number): never {
+  const e = new LikRuntimeError("X405", "Bu dövr 100 000 dəfədən çox fırlandı və dayanmır. Proqramı dayandırdım.");
+  e.loop = id;
+  throw e;
 }
 
 const fail = (code: string, message: string, hint = ""): never => {

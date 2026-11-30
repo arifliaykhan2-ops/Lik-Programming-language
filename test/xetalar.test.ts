@@ -115,3 +115,52 @@ test("xəta mesajı sənəddəki formatdadır (X101)", () => {
     "      əgər yaş >= 18:",
   ].join("\n"));
 });
+
+// ---------- X405: loop guard (online editor) ----------
+
+test("xəta mesajı sənəddəki formatdadır (X405)", async () => {
+  const r = await run("dəyişən i = 1\nnə qədər ki i < 10:\n    yaz i", [], "dövr.lik", true);
+  assert.equal(r.ok, false);
+  assert.equal(r.error, [
+    "Xəta X405 — dövr.lik, sətir 2, proqram işləyərkən",
+    "",
+    "  2 | nə qədər ki i < 10:",
+    "    | ^^^^^^^^^^^",
+    "  Bu dövr 100 000 dəfədən çox fırlandı və dayanmır. Proqramı dayandırdım.",
+    "",
+    "  Məsləhət: dövrün içində «i» dəyişmir, ona görə «i < 10» həmişə doğrudur.",
+    "  Bəlkə bunu unutmusan:  i = i + 1",
+  ].join("\n"));
+});
+
+const LOOP_HINTS: [string, string][] = [
+  ["dəyişən i = 0\nnə qədər ki doğru:\n    əgər i > 5:\n        növbəti", "yalnız «dayan» ilə bitir"],
+  ["dəyişən i = 0\nnə qədər ki i < 10:\n    i = i - 1", "«i < 10» heç vaxt yanlış olmur"],
+  ["dəyişən s = [1]\nnə qədər ki uzunluq(s) > 0:\n    əlavə_et(s, 1)", "heç vaxt yanlış olmur"],
+  ["funksiya f():\n    dəyişən n = 5\n    nə qədər ki n > 0:\n        yaz n\nf()", "Bəlkə bunu unutmusan:  n = n - 1"],
+];
+
+for (const [source, hint] of LOOP_HINTS) {
+  test(`X405 məsləhəti: ${hint}`, async () => {
+    const r = await run(source, [], "test.lik", true);
+    assert.equal(r.ok, false);
+    assert.match(r.error ?? "", /^Xəta X405/);
+    assert.ok(r.error?.includes(hint), r.error);
+  });
+}
+
+test("dövr qoruyucusu düzgün proqrama mane olmur", async () => {
+  const r = await run("dəyişən i = 0\nnə qədər ki i < 99999:\n    i = i + 1\nyaz i", [], "test.lik", true);
+  assert.equal(r.ok, true, r.error);
+  assert.equal(r.output, "99999");
+});
+
+test("dövr qoruyucusu olmadan JS dəyişmir", () => {
+  const source = "dəyişən i = 0\nnə qədər ki i < 3:\n    i = i + 1";
+  const plain = compile(source);
+  const guarded = compile(source, { loopGuard: true });
+  assert.ok(plain.ok && guarded.ok);
+  if (!plain.ok || !guarded.ok) return;
+  assert.ok(!plain.js.includes("_d1"));
+  assert.ok(guarded.js.includes("if (++_d1 > lik.DÖVR_HƏDDİ) lik.dayanmayanDövr(1);"));
+});

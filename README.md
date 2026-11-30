@@ -51,6 +51,16 @@ npm install
 npm run lik -- işlət numuneler/10-eded-tapma-oyunu.lik
 ```
 
+Onlayn redaktoru kompüterində açmaq üçün:
+
+```bash
+npm run redaktor
+```
+
+Brauzerdə `http://localhost:5173` açılır: solda kod, sağda proqramın ekranı və JavaScript qarşılığı.
+Klaviaturada Azərbaycan hərfləri yoxdursa: hərfdən sonra `` ` `` bas (`e` + `` ` `` → `ə`, `s` + `` ` `` → `ş`)
+və ya redaktorun altındakı düymələrdən istifadə et. `eger` yazanda redaktor `əgər` təklif edir.
+
 Terminal əmrləri:
 
 | Əmr | Nə edir |
@@ -64,8 +74,8 @@ Terminal əmrləri:
 | Mərhələ | Vəziyyət |
 |---|---|
 | 1. Dilin dizaynı | hazırdır |
-| 2. Kompilyator (TypeScript) | **hazırdır**: lexer, parser, yoxlayıcı, JavaScript generatoru, icra kitabxanası, `lik` əmri, 109 test |
-| 3. Onlayn redaktor | növbəti |
+| 2. Kompilyator (TypeScript) | **hazırdır**: lexer, parser, yoxlayıcı, JavaScript generatoru, icra kitabxanası, `lik` əmri, 116 test |
+| 3. Onlayn redaktor | **hazırdır**: rəngləmə, yazdıqca xəta, `soruş` üçün cavab qutusu, sonsuz dövr qoruyucusu, JavaScript paneli, nümunələr, link ilə paylaşma |
 
 | Sənəd | Nə var |
 |---|---|
@@ -73,6 +83,7 @@ Terminal əmrləri:
 | [numuneler/](numuneler/) | 13 nümunə proqram (`.lik`) və kompilyatorun onlardan yazdığı JavaScript (`.js`) |
 | [docs/plan.md](docs/plan.md) | növbəti mərhələlər: onlayn redaktor, veb əmrləri, AI köməkçisi |
 | [src/](src/) | kompilyatorun kodu |
+| [redaktor/](redaktor/) | onlayn redaktor (CodeMirror 6, Vite) |
 
 ## Necə kömək etmək olar?
 
@@ -95,9 +106,10 @@ message explains *where*, *what* and *how to fix it* in plain Azerbaijani.
 Lik programs compile to readable JavaScript and run in the browser.
 
 Status: the language design and the **TypeScript compiler** are done (lexer, parser,
-type checker, JavaScript generator, runtime, `lik` CLI, 109 tests). Try it with
-`npm install && npm run lik -- işlət numuneler/01-salam-dunya.lik`.
+type checker, JavaScript generator, runtime, `lik` CLI) and the **online editor** are done.
+Try the editor with `npm install && npm run redaktor`, or the CLI with
+`npm run lik -- işlət numuneler/01-salam-dunya.lik`.
 See [docs/dil-qaydalari.md](docs/dil-qaydalari.md) (language rules),
 [numuneler/](numuneler/) (13 example programs with their compiled JavaScript) and
-[docs/plan.md](docs/plan.md) (roadmap: online editor, web commands, AI assistant).
+[docs/plan.md](docs/plan.md) (roadmap: web commands, AI assistant).
 Licensed under MIT.

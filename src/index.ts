@@ -2,19 +2,21 @@
 
 import { check } from "./checker.ts";
 import { LikError, formatError } from "./errors.ts";
-import { Generator } from "./generator.ts";
+import { Generator, type LoopInfo } from "./generator.ts";
 import { tokenize } from "./lexer.ts";
 import { Parser } from "./parser.ts";
 
 export { LikError, formatError } from "./errors.ts";
+export type { LoopInfo } from "./generator.ts";
 
 export interface CompileOptions {
   fileName?: string;
   runtimeImport?: string; // module specifier of the runtime, default "lik/icra"
+  loopGuard?: boolean; // online editor: stop «nə qədər ki» loops that never end (X405)
 }
 
 export type CompileResult =
-  | { ok: true; js: string; lineMap: number[] }
+  | { ok: true; js: string; lineMap: number[]; loops: LoopInfo[] }
   | { ok: false; error: LikError };
 
 export function compile(source: string, options: CompileOptions = {}): CompileResult {
@@ -28,8 +30,10 @@ export function compile(source: string, options: CompileOptions = {}): CompileRe
       runtimeImport: options.runtimeImport ?? "lik/icra",
       comments: lex.comments,
       blankLines: lex.blankLines,
+      loopGuard: options.loopGuard,
+      lines: lex.lines,
     }).generate(program.body);
-    return { ok: true, js: out.js, lineMap: out.lineMap };
+    return { ok: true, js: out.js, lineMap: out.lineMap, loops: out.loops };
   } catch (e) {
     if (e instanceof LikError) return { ok: false, error: e };
     throw e;

@@ -912,7 +912,10 @@ Bu bölmə şagird üçün yox, kompilyatoru yazacaq proqramçılar üçündür.
 - `nə qədər ki` → `while`, `dayan` → `break`, `növbəti` → `continue`.
 - `funksiya` → `function`, `qaytar` → `return`. Funksiya parametrlərinin tipi çağırışlardan çıxarılır.
 - Siyahı → JavaScript massivi, lüğət → adi obyekt.
-- Onlayn redaktorda hər dövrə addım sayğacı əlavə olunur (bax: [X405](#x405)); terminalda bu sayğac yoxdur.
+- Onlayn redaktorda hər `nə qədər ki` dövrünə addım sayğacı əlavə olunur (bax: [X405](#x405)); terminalda bu sayğac yoxdur.
+  Kompilyator seçimi: `compile(kod, { loopGuard: true })`. Dövrdən əvvəl `let _d1 = 0;`, dövrün içində
+  `if (++_d1 > lik.DÖVR_HƏDDİ) lik.dayanmayanDövr(1);` yazılır. `təkrarla` və `hər biri üçün` həmişə bitdiyi üçün sayğacsızdır;
+  çox uzun belə dövrü redaktorun «Dayandır» düyməsi dayandırır.
 
 ---
 
@@ -922,9 +925,9 @@ Bu suallar hələ qəti həll olunmayıb. Bəzilərinə ilkin qərar verilib (qa
 
 1. ~~Siyahılar 1-dən, yoxsa 0-dan sayılsın?~~ **Həll olundu (2026-11-30): 0-dan.** Səbəb: JavaScript və əksər dillərlə
    eynidir, şagird sonra başqa dilə keçəndə yenidən öyrəşməli olmur, JS çıxışı da sadə qalır.
-2. **`soruş` sinxron (`prompt()`) yoxsa asinxron olsun?** Brauzerin `prompt()` pəncərəsi çirkindir və redaktorun
-   içində gözəl cavab qutusu göstərməyə imkan vermir. Asinxron olsa, `soruş` işlədən hər funksiya
-   `async` olmalı, çağırışlar `await` ilə yazılmalıdır. Kompilyator bunu gizlədə bilər, amma JS çıxışı mürəkkəbləşir.
+2. ~~`soruş` sinxron (`prompt()`) yoxsa asinxron olsun?~~ **Həll olundu (2026-11-30): sinxron qalır.**
+   JS çıxışı sadə qalır (`async`/`await` yoxdur). Onlayn redaktor proqramı ayrıca işçidə (Web Worker) işlədir:
+   `soruş` cavabı `Atomics.wait` ilə gözləyir, redaktor isə `prompt()` əvəzinə öz cavab qutusunu göstərir.
 3. **Azərbaycan hərfləri olmadan yazılış (`eger`, `deyisen`) qəbul olunsunmu?** Çoxlarının klaviaturasında `ə` yoxdur.
    İlkin qərar: **qəbul olunmur, amma xəta mesajı düzgün yazılışı təklif edir** (X104); redaktor isə yazarkən özü düzəldə bilər.
 4. **`hər biri üçün x içində s` söz sırası.** Alternativlər: `s içində hər biri üçün x:`, `hər x üçün s içində:`.

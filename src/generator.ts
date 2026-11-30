@@ -4,6 +4,7 @@
 
 import type { Expr, Stmt, Type } from "./ast.ts";
 import { BUILTINS } from "./ast.ts";
+import type { Span } from "./errors.ts";
 import type { Comment } from "./lexer.ts";
 
 const JS_RESERVED = new Set([
@@ -35,11 +36,21 @@ export interface GenOptions {
   runtimeImport: string;
   comments: Comment[];
   blankLines: Set<number>;
+  // Online editor: every «nə qədər ki» loop counts its turns and stops with X405.
+  loopGuard?: boolean;
+  lines?: string[]; // source lines, used for the X405 hint
+}
+
+// What the editor shows when a guarded loop does not stop (X405).
+export interface LoopInfo {
+  span: Span;
+  hint: string;
 }
 
 export interface GenResult {
   js: string;
   lineMap: number[]; // lineMap[i] = Lik line of JS line i + 1 (0 = none)
+  loops: LoopInfo[]; // loops[id - 1] for lik.dayanmayanDövr(id)
 }
 
 export class Generator {
@@ -53,6 +64,7 @@ export class Generator {
   tmp = 0;
   trailingFor = 0;
   opts: GenOptions;
+  loops: LoopInfo[] = [];
 
   constructor(opts: GenOptions) {
     this.opts = opts;
@@ -67,7 +79,7 @@ export class Generator {
     this.itemsInBlock = 0;
     this.block(body);
     this.flushComments(Infinity);
-    return { js: this.out.join("\n") + "\n", lineMap: this.lineMap };
+    return { js: this.out.join("\n") + "\n", lineMap: this.lineMap, loops: this.loops };
   }
 
   // Writes one or more physical lines at the current indentation.
@@ -157,7 +169,19 @@ export class Generator {
         return;
       case "while": {
         const cond = s.cond.kind === "bool" && s.cond.value ? "true" : this.cond(s.cond);
+        if (!this.opts.loopGuard) {
+          this.line(`while (${cond}) {`, L);
+          this.nested(s.body);
+          this.line("}", L);
+          return;
+        }
+        this.loops.push(loopInfo(s, this.opts.lines ?? []));
+        const id = this.loops.length;
+        this.line(`let _d${id} = 0;`, L);
         this.line(`while (${cond}) {`, L);
+        this.level++;
+        this.line(`if (++_d${id} > lik.DÖVR_HƏDDİ) lik.dayanmayanDövr(${id});`, L);
+        this.level--;
         this.nested(s.body);
         this.line("}", L);
         return;
@@ -351,5 +375,92 @@ export class Generator {
     const pad = "  ".repeat(this.level + 1);
     const closePad = "  ".repeat(this.level);
     return `${open}\n${items.map((i) => `${pad}${i},`).join("\n")}\n${closePad}${close}`;
+  }
+}
+
+// ---------- X405: a loop that does not stop ----------
+
+type WhileStmt = Extract<Stmt, { kind: "while" }>;
+
+function loopInfo(s: WhileStmt, lines: string[]): LoopInfo {
+  const text = lines[s.line - 1] ?? "";
+  const indent = text.length - text.trimStart().length;
+  const span = { line: s.line, col: indent + 1, len: "nə qədər ki".length };
+  const c = s.cond;
+  const condText = c.loc.line === s.line ? text.slice(c.loc.col - 1, c.loc.col - 1 + c.loc.len) : "";
+
+  if (c.kind === "bool" && c.value) {
+    return { span, hint: "«nə qədər ki doğru» dövrü yalnız «dayan» ilə bitir.\nDövrün içində «dayan» əmrinə çatıldığını yoxla." };
+  }
+  const generic = { span, hint: `dövrün şərti${condText ? ` «${condText}»` : ""} heç vaxt yanlış olmur.\nŞərtdəki dəyişənlərin dövrün içində necə dəyişdiyini yoxla.` };
+
+  const names = new Set<string>();
+  let hasCall = false;
+  walkExpr(c, (e) => {
+    if (e.kind === "name") names.add(e.name);
+    if (e.kind === "call" || e.kind === "ask") hasCall = true;
+  });
+  if (names.size === 0 || hasCall) return generic;
+
+  const changed = new Set<string>();
+  let callsUserFunction = false;
+  walkStmts(s.body, (st) => {
+    if (st.kind === "assign") changed.add(rootName(st.target));
+    if (st.kind === "var") changed.add(st.name);
+    if (st.kind === "foreach") changed.add(st.varName);
+  }, (e) => {
+    if (e.kind !== "call") return;
+    if (!BUILTINS.has(e.callee)) callsUserFunction = true;
+    for (const a of e.args) changed.add(rootName(a)); // əlavə_et(s, x), sil(s, 0) change the list
+  });
+  if (callsUserFunction || [...names].some((n) => changed.has(n))) return generic;
+
+  const list = [...names].map((n) => `«${n}»`).join(", ");
+  let hint = `dövrün içində ${list} dəyişmir, ona görə «${condText}» həmişə doğrudur.`;
+  if (c.kind === "binary" && c.left.kind === "name" && c.left.type?.k === "num") {
+    const v = c.left.name;
+    if (c.op === "<" || c.op === "<=" || c.op === "!=") hint += `\nBəlkə bunu unutmusan:  ${v} = ${v} + 1`;
+    if (c.op === ">" || c.op === ">=") hint += `\nBəlkə bunu unutmusan:  ${v} = ${v} - 1`;
+  }
+  return { span, hint };
+}
+
+function rootName(e: Expr): string {
+  while (e.kind === "index") e = e.target;
+  return e.kind === "name" ? e.name : "";
+}
+
+function walkExpr(e: Expr, f: (e: Expr) => void) {
+  f(e);
+  switch (e.kind) {
+    case "str": for (const p of e.parts) if (typeof p !== "string") walkExpr(p, f); break;
+    case "list": e.items.forEach((i) => walkExpr(i, f)); break;
+    case "dict": e.entries.forEach((en) => { walkExpr(en.key, f); walkExpr(en.value, f); }); break;
+    case "index": walkExpr(e.target, f); walkExpr(e.index, f); break;
+    case "call": e.args.forEach((a) => walkExpr(a, f)); break;
+    case "ask": walkExpr(e.prompt, f); break;
+    case "unary": walkExpr(e.operand, f); break;
+    case "binary": walkExpr(e.left, f); walkExpr(e.right, f); break;
+  }
+}
+
+function walkStmts(body: Stmt[], fs: (s: Stmt) => void, fe: (e: Expr) => void) {
+  for (const s of body) {
+    fs(s);
+    switch (s.kind) {
+      case "var": walkExpr(s.value, fe); break;
+      case "assign": walkExpr(s.target, fe); walkExpr(s.value, fe); break;
+      case "print": s.args.forEach((a) => walkExpr(a, fe)); break;
+      case "expr": walkExpr(s.expr, fe); break;
+      case "return": if (s.value) walkExpr(s.value, fe); break;
+      case "if":
+        for (const b of s.branches) { walkExpr(b.cond, fe); walkStmts(b.body, fs, fe); }
+        if (s.elseBody) walkStmts(s.elseBody, fs, fe);
+        break;
+      case "repeat": walkExpr(s.count, fe); walkStmts(s.body, fs, fe); break;
+      case "foreach": walkExpr(s.iter, fe); walkStmts(s.body, fs, fe); break;
+      case "while": walkExpr(s.cond, fe); walkStmts(s.body, fs, fe); break;
+      case "func": break; // a nested function body runs only when called
+    }
   }
 }

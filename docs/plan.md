@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 | Dilin dizaynı, qaydalar, nümunələr | **hazırdır** (bu repo) |
 | 2 | TypeScript kompilyatoru | **hazırdır** (`src/`, `test/`) |
-| 3 | Onlayn redaktor | növbəti |
+| 3 | Onlayn redaktor | **hazırdır** (`redaktor/`) |
 | 4 | Veb əmrləri | |
 | 5 | AI köməkçisi | |
 
@@ -17,9 +17,9 @@
 > `src/errors.ts` (xəta formatı), `src/run.ts`, `src/cli.ts`. Xəta mesajları kataloq faylında deyil,
 > xətanın tutulduğu yerdədir; kodların siyahısı qaydalar sənədinin 15-ci bölməsindədir.
 > Hələ edilməyənlər: source map faylı (icra xətalarının sətri yığın izindən tapılır),
-> sonsuz dövr qoruyucusu X405 (redaktorla birlikdə gələcək).
+> sonsuz dövr qoruyucusu X405 sonradan redaktorla birlikdə əlavə olundu.
 >
-> Yoxlama: `npm run verify` (tip yoxlaması + 109 test). Testlər: hər nümunə yanındakı `.js` ilə
+> Yoxlama: `npm run verify` (tip yoxlaması + 116 test). Testlər: hər nümunə yanındakı `.js` ilə
 > hərfbəhərf eyni çıxmalıdır, hər xəta kodunun öz testi var.
 
 Məqsəd: `.lik` faylını oxuyub [qaydalardakı](dil-qaydalari.md#16-javascript-ə-çevrilmə-kompilyator-üçün-qeydlər)
@@ -61,10 +61,27 @@ Testlər:
 - Hər xəta kodu üçün ən azı bir test: səhv proqram → gözlənilən mesaj (sətir, sütun, mətn).
 - İcra testləri: nümunələri hazır cavablarla (`soruş`) işə salıb ekran çıxışını müqayisə etmək.
 
-Həll olunan açıq sual: siyahılar 0-dan sayılır. Redaktordan əvvəl həll olunmalı: `soruş`-un sinxron/asinxron olması
-(bax: [Açıq suallar](dil-qaydalari.md#17-açıq-suallar), 2).
+Həll olunan açıq suallar: siyahılar 0-dan sayılır; `soruş` sinxron qalır
+(bax: [Açıq suallar](dil-qaydalari.md#17-açıq-suallar), 1 və 2).
 
-## 3. Onlayn redaktor
+## 3. Onlayn redaktor — hazırdır
+
+> **Görülən iş (2026-11-30).** Kod `redaktor/` qovluğundadır, Vite ilə yığılır, server tələb etmir.
+> Yerli işə salmaq: `npm run redaktor`. Yığmaq: `npm run redaktor:build` (`redaktor/dist/`).
+> GitHub Pages-ə `.github/workflows/redaktor.yml` yerləşdirir (repo ayarlarında Pages → Source: GitHub Actions).
+>
+> Plandan fərqlər:
+> - Rəngləmə Lezer qrammatikası ilə yox, CodeMirror `StreamLanguage` ilə yazılıb (`redaktor/src/lik-dil.ts`):
+>   girintili dil üçün sadədir, xətaları onsuz da kompilyator özü tapır.
+> - Proqram `iframe`-də yox, **Web Worker**-də işləyir (`redaktor/src/isci.ts`): DOM-a çıxışı yoxdur,
+>   «Dayandır» düyməsi onu dərhal öldürür. Veb əmrləri (4-cü mərhələ) üçün sandbox `iframe` sonra lazım olacaq.
+> - `soruş` sinxron qalıb: işçi `SharedArrayBuffer` + `Atomics.wait` ilə cavabı gözləyir. Bunun üçün səhifə
+>   «cross-origin isolated» olmalıdır; GitHub Pages bu başlıqları göndərmədiyi üçün `redaktor/public/coi-sw.js`
+>   (kiçik service worker) onları əlavə edir, ilk açılışda səhifə bir dəfə yenilənir.
+> - Sonsuz dövr qoruyucusu X405 yalnız `nə qədər ki` dövrlərinə qoyulur; məsləhət şərtdəki dəyişənlərin
+>   dövrdə dəyişib-dəyişmədiyinə baxır (`src/generator.ts`).
+>
+> Hələ edilməyənlər: proqramı fayl kimi yükləmək/saxlamaq, bir neçə fayl (tab), müəllim üçün tapşırıq rejimi.
 
 Quraşdırma tələb etməyən, məktəb kompüterində və telefonda açılan redaktor.
 

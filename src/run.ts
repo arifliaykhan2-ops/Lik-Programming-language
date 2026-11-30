@@ -8,6 +8,7 @@ import { pathToFileURL } from "node:url";
 import { formatError } from "./errors.ts";
 import { compile } from "./index.ts";
 import * as icra from "./icra.ts";
+import { likLineFromStack, runtimeError } from "./icra-xetasi.ts";
 
 const runtimeURL = new URL(`./icra${import.meta.url.endsWith(".ts") ? ".ts" : ".js"}`, import.meta.url).href;
 
@@ -18,8 +19,12 @@ export interface RunResult {
 
 let counter = 0;
 
-export async function runSource(source: string, fileName: string, io?: Partial<icra.IO>): Promise<RunResult> {
-  const compiled = compile(source, { fileName, runtimeImport: runtimeURL });
+export interface RunOptions {
+  loopGuard?: boolean; // stop «nə qədər ki» loops that never end (X405), as the online editor does
+}
+
+export async function runSource(source: string, fileName: string, io?: Partial<icra.IO>, options: RunOptions = {}): Promise<RunResult> {
+  const compiled = compile(source, { fileName, runtimeImport: runtimeURL, loopGuard: options.loopGuard });
   if (!compiled.ok) return { ok: false, error: formatError(compiled.error, source, fileName) };
 
   const dir = realpathSync(mkdtempSync(join(tmpdir(), "lik-")));
@@ -30,42 +35,12 @@ export async function runSource(source: string, fileName: string, io?: Partial<i
     await import(pathToFileURL(file).href);
     return { ok: true };
   } catch (e) {
-    const likLine = likLineFromStack(e, file, compiled.lineMap);
-    if (e instanceof icra.LikRuntimeError) {
-      return {
-        ok: false,
-        error: formatError({ code: e.code, message: e.message, hint: e.hint, span: likLine ? { line: likLine, col: 1, len: 0 } : null },
-          source, fileName, true),
-      };
-    }
-    if (e instanceof RangeError && /call stack/i.test(e.message)) {
-      return {
-        ok: false,
-        error: formatError({
-          code: "X408", span: likLine ? { line: likLine, col: 1, len: 0 } : null,
-          message: "Funksiya özünü həddən artıq çox çağırdı və proqram dayandı.",
-          hint: "funksiyanın özünü çağırmağı dayandıran şərti yoxla (məsələn: əgər n <= 1: qaytar 1).",
-        }, source, fileName, true),
-      };
-    }
+    const likLine = likLineFromStack(e, pathToFileURL(file).href, compiled.lineMap);
+    const err = runtimeError(e, likLine, compiled.loops);
+    if (err) return { ok: false, error: formatError(err, source, fileName, true) };
     throw e;
   } finally {
     icra.setIO({});
     rmSync(dir, { recursive: true, force: true });
   }
-}
-
-function likLineFromStack(e: unknown, file: string, lineMap: number[]): number | null {
-  const stack = e instanceof Error ? e.stack ?? "" : "";
-  const url = pathToFileURL(file).href;
-  for (const frame of stack.split("\n")) {
-    const at = frame.indexOf(url);
-    if (at < 0) continue;
-    const m = /:(\d+):\d+\)?$/.exec(frame.slice(at + url.length));
-    if (m) {
-      const likLine = lineMap[Number(m[1]) - 1];
-      if (likLine) return likLine;
-    }
-  }
-  return null;
 }
