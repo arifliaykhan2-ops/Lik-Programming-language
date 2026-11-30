@@ -1,0 +1,10 @@
+# Sözdəki saitləri sayır. Azərbaycan dilində 9 sait var.
+dəyişən saitlər = "aıoueəiöü"
+dəyişən söz = kiçik_hərf(soruş "Bir söz yaz:")
+dəyişən say = 0
+
+hər biri üçün hərf içində söz:
+    əgər hərf içində saitlər:
+        say = say + 1
+
+yaz "«{söz}» sözündə {say} sait var."

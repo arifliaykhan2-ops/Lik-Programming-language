@@ -1,0 +1,13 @@
+# Seçilmiş ədədin vurma cədvəli və kiçik cədvəl
+dəyişən n = ədəd(soruş "Hansı ədədin vurma cədvəli?")
+
+hər biri üçün i içində aralıq(1, 10):
+    yaz "{n} × {i} = {n * i}"
+
+yaz ""
+yaz "1-dən 5-ə qədər cədvəl:"
+hər biri üçün sətir içində aralıq(1, 5):
+    dəyişən xanalar = ""
+    hər biri üçün sütun içində aralıq(1, 5):
+        xanalar = xanalar + mətn(sətir * sütun) + "\t"
+    yaz xanalar

@@ -1,0 +1,34 @@
+# Sadə alış-veriş səbəti: qiymətlər lüğətdə, səbət siyahıda
+dəyişən qiymətlər = {
+    "çörək": 0.70,
+    "süd": 1.80,
+    "pendir": 6.50,
+    "alma": 2.20
+}
+dəyişən səbət = []
+
+yaz "Mağazada bunlar var:"
+hər biri üçün məhsul içində qiymətlər:
+    yaz "-", məhsul, qiymətlər[məhsul], "AZN"
+
+nə qədər ki doğru:
+    dəyişən seçim = soruş "Nə alırsan? (bitirmək üçün «bitdi» yaz)"
+    əgər seçim == "bitdi":
+        dayan
+    əgər seçim içində qiymətlər:
+        əlavə_et(səbət, seçim)
+        yaz "{seçim} səbətə əlavə olundu."
+    yoxsa:
+        yaz "Bizdə «{seçim}» yoxdur."
+
+dəyişən cəm = 0
+yaz "Səbətin:"
+hər biri üçün məhsul içində səbət:
+    yaz "-", məhsul, qiymətlər[məhsul], "AZN"
+    cəm = cəm + qiymətlər[məhsul]
+
+əgər cəm > 20:
+    cəm = cəm * 0.9
+    yaz "20 AZN-dən çox aldın, 10% endirim!"
+
+yaz "Ödəniləcək:", yuvarla(cəm, 2), "AZN"

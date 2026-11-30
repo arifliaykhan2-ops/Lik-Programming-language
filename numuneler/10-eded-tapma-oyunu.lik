@@ -1,0 +1,16 @@
+# Kompüter 1-dən 100-ə qədər bir ədəd tutur, sən onu tapırsan
+dəyişən gizli = təsadüfi(1, 100)
+dəyişən cəhd = 0
+dəyişən təxmin = 0
+
+yaz "Mən 1-dən 100-ə qədər bir ədəd tutdum. Tap görüm!"
+
+nə qədər ki təxmin != gizli:
+    təxmin = ədəd(soruş "Təxminin:")
+    cəhd = cəhd + 1
+    əgər təxmin < gizli:
+        yaz "Daha böyükdür!"
+    yoxsa əgər təxmin > gizli:
+        yaz "Daha kiçikdir!"
+
+yaz "Afərin! {cəhd} cəhddə tapdın."

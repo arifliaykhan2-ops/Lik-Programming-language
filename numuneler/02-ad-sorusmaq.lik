@@ -1,0 +1,8 @@
+# İstifadəçinin adını və yaşını soruşur, sonra onu salamlayır
+dəyişən ad = soruş "Adın nədir?"
+yaz "Salam, {ad}! Lik-ə xoş gəldin."
+
+# «soruş» həmişə mətn qaytarır, ona görə yaşı ədədə çeviririk
+dəyişən yaş = ədəd(soruş "Neçə yaşın var?")
+dəyişən gələn_il = yaş + 1
+yaz "Gələn il {gələn_il} yaşın olacaq."

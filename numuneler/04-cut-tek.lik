@@ -1,0 +1,9 @@
+# Ədədin cüt, yoxsa tək olduğunu tapır
+dəyişən say = ədəd(soruş "Bir tam ədəd yaz:")
+
+əgər yuvarla(say) != say:
+    yaz "{say} tam ədəd deyil, ona görə nə cüt, nə də tək sayılır."
+yoxsa əgər say % 2 == 0:
+    yaz "{say} cüt ədəddir."
+yoxsa:
+    yaz "{say} tək ədəddir."

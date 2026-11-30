@@ -1,0 +1,18 @@
+# Sadə kalkulyator: iki ədəd və əməl soruşur
+dəyişən a = ədəd(soruş "Birinci ədəd:")
+dəyişən b = ədəd(soruş "İkinci ədəd:")
+dəyişən əməl = soruş "Əməl seç (+, -, *, /):"
+
+əgər əməl == "+":
+    yaz "Nəticə:", a + b
+yoxsa əgər əməl == "-":
+    yaz "Nəticə:", a - b
+yoxsa əgər əməl == "*":
+    yaz "Nəticə:", a * b
+yoxsa əgər əməl == "/":
+    əgər b == 0:
+        yaz "Sıfıra bölmək olmaz!"
+    yoxsa:
+        yaz "Nəticə:", a / b
+yoxsa:
+    yaz "«{əməl}» əməlini tanımıram."

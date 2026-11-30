@@ -1,0 +1,20 @@
+# 2-dən 50-yə qədər sadə ədədləri tapır.
+# Sadə ədəd yalnız 1-ə və özünə bölünür.
+funksiya sadədir(n):
+    əgər n < 2:
+        qaytar yanlış
+    dəyişən bölən = 2
+    nə qədər ki bölən * bölən <= n:
+        əgər n % bölən == 0:
+            qaytar yanlış
+        bölən = bölən + 1
+    qaytar doğru
+
+dəyişən tapılanlar = []
+hər biri üçün i içində aralıq(2, 50):
+    əgər deyil sadədir(i):
+        növbəti
+    əlavə_et(tapılanlar, i)
+
+yaz "Sadə ədədlər:", tapılanlar
+yaz "Cəmi", uzunluq(tapılanlar), "ədəd tapıldı."

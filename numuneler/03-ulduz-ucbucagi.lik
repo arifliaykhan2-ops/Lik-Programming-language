@@ -1,0 +1,7 @@
+# Ulduzlardan üçbucaq çəkir
+dəyişən hündürlük = ədəd(soruş "Üçbucağın hündürlüyü neçə olsun?")
+dəyişən sətir = ""
+
+təkrarla hündürlük dəfə:
+    sətir = sətir + "*"
+    yaz sətir

@@ -1,0 +1,37 @@
+# Sinif jurnalı: orta bal, ən yüksək bal və «5» alanlar
+dəyişən jurnal = {
+    "Aysel": 5,
+    "Murad": 4,
+    "Leyla": 5,
+    "Orxan": 3,
+    "Nərmin": 4
+}
+
+# Yeni şagird gəldi
+jurnal["Kamran"] = 5
+
+funksiya orta(ədədlər):
+    dəyişən cəm = 0
+    hər biri üçün x içində ədədlər:
+        cəm = cəm + x
+    qaytar cəm / uzunluq(ədədlər)
+
+dəyişən ballar = []
+hər biri üçün ad içində jurnal:
+    əlavə_et(ballar, jurnal[ad])
+
+yaz "Şagird sayı:", uzunluq(jurnal)
+yaz "Orta bal:", yuvarla(orta(ballar), 2)
+
+dəyişən ən_yaxşı = ""
+dəyişən ən_yüksək = 0
+hər biri üçün ad içində jurnal:
+    əgər jurnal[ad] > ən_yüksək:
+        ən_yüksək = jurnal[ad]
+        ən_yaxşı = ad
+yaz "Birinci ən yüksək bal: {ən_yaxşı} ({ən_yüksək})"
+
+yaz "«5» alanlar (əlifba sırası ilə):"
+hər biri üçün ad içində sırala(açarlar(jurnal)):
+    əgər jurnal[ad] == 5:
+        yaz "-", ad

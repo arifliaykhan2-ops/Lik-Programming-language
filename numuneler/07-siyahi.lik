@@ -1,0 +1,20 @@
+# Siyahı ilə iş: meyvələr
+dəyişən meyvələr = ["nar", "üzüm", "alma", "çiyələk"]
+
+yaz "Siyahıda", uzunluq(meyvələr), "meyvə var."
+yaz "Birinci meyvə:", meyvələr[1]
+
+əlavə_et(meyvələr, "heyva")
+yaz "Heyva əlavə olundu:", meyvələr
+
+meyvələr[2] = "gilas"
+yaz "İkinci meyvəni dəyişdik:", meyvələr
+
+əgər "nar" içində meyvələr:
+    dəyişən silinən = sil(meyvələr, 1)
+    yaz "Silindi:", silinən
+
+# «sırala» Azərbaycan əlifbasını bilir: ç c-dən sonra gəlir
+yaz "Əlifba sırası ilə:"
+hər biri üçün meyvə içində sırala(meyvələr):
+    yaz "-", meyvə

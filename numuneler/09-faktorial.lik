@@ -1,0 +1,21 @@
+# Faktorial: n! = 1 × 2 × ... × n
+
+# Funksiya özünü çağırır (rekursiya)
+funksiya faktorial(n):
+    əgər n <= 1:
+        qaytar 1
+    qaytar n * faktorial(n - 1)
+
+# Eyni hesab, amma dövrlə
+funksiya faktorial_dövrlə(n):
+    dəyişən nəticə = 1
+    dəyişən i = 1
+    təkrarla n dəfə:
+        nəticə = nəticə * i
+        i = i + 1
+    qaytar nəticə
+
+hər biri üçün i içində aralıq(1, 10):
+    yaz "{i}! = {faktorial(i)}"
+
+yaz "Dövrlə hesablanan 10! =", faktorial_dövrlə(10)
