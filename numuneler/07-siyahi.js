@@ -1,20 +1,20 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 07-siyahi.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 07-siyahi.lik
 import * as lik from "lik/icra";
 
 // Siyahı ilə iş: meyvələr
 let meyvələr = ["nar", "üzüm", "alma", "çiyələk"];
 
 lik.yaz("Siyahıda", lik.uzunluq(meyvələr), "meyvə var.");
-lik.yaz("Birinci meyvə:", lik.al(meyvələr, 1));
+lik.yaz("Birinci meyvə:", lik.al(meyvələr, 0));
 
 lik.əlavə_et(meyvələr, "heyva");
 lik.yaz("Heyva əlavə olundu:", meyvələr);
 
-lik.qoy(meyvələr, 2, "gilas");
+lik.qoy(meyvələr, 1, "gilas");
 lik.yaz("İkinci meyvəni dəyişdik:", meyvələr);
 
 if (lik.içində("nar", meyvələr)) {
-  let silinən = lik.sil(meyvələr, 1);
+  let silinən = lik.sil(meyvələr, 0);
   lik.yaz("Silindi:", silinən);
 }
 

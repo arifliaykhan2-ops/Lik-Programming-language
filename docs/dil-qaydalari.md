@@ -117,7 +117,7 @@ yaz mesaj      # Xəta: «mesaj» bu yerdə görünmür
 | **ədəd** | `12`, `-3`, `2.5` | tam və kəsr ədədlər bir tipdir |
 | **mətn** | `"Salam"` | həmişə qoşa dırnaqda |
 | **məntiqi** | `doğru`, `yanlış` | şərtlərin nəticəsi |
-| **siyahı** | `[1, 2, 3]` | sıralı elementlər, **1-dən** sayılır |
+| **siyahı** | `[1, 2, 3]` | sıralı elementlər, **0-dan** sayılır |
 | **lüğət** | `{"ad": "Aysel"}` | açar → dəyər cütləri |
 | **boş** | `boş` | dəyər olmadığını bildirir |
 
@@ -165,13 +165,15 @@ yaz böyükdür    # doğru
 
 ### 6.4. Siyahı
 
-Elementlər kvadrat mötərizədə, vergüllə ayrılır. **Saymaq 1-dən başlayır**: birinci
-element `[1]`, ikinci `[2]`-dir. Bir siyahıda bütün elementlər eyni tipdə olur.
+Elementlər kvadrat mötərizədə, vergüllə ayrılır. **Saymaq 0-dan başlayır**, JavaScript-də
+və əksər proqramlaşdırma dillərində olduğu kimi: birinci element `[0]`, ikinci `[1]`-dir.
+Elementin nömrəsi onun siyahının əvvəlindən nə qədər uzaqda olduğunu göstərir.
+Bir siyahıda bütün elementlər eyni tipdə olur.
 
 ```lik
 dəyişən rənglər = ["qırmızı", "yaşıl", "mavi"]
-yaz rənglər[1]          # qırmızı
-rənglər[2] = "sarı"
+yaz rənglər[0]          # qırmızı
+rənglər[1] = "sarı"
 əlavə_et(rənglər, "ağ")
 yaz rənglər             # ["qırmızı", "sarı", "mavi", "ağ"]
 yaz uzunluq(rənglər)    # 4
@@ -210,6 +212,12 @@ dəyişən qiymətlər = {
 dəyişən yaş = ədəd(soruş "Neçə yaşın var?")
 yaz "On ildən sonra " + mətn(yaş + 10) + " yaşın olacaq."
 ```
+
+`ədəd()` istifadəçinin vergüllə yazdığı kəsri də qəbul edir: `ədəd("2,5")` → `2.5`.
+Kodun özündə isə kəsr həmişə nöqtə ilə yazılır.
+
+`boş` istənilən tipli dəyişənə və siyahıya yazıla bilər. `boş` ilə yaradılan dəyişənin
+tipi sabit olmur.
 
 ## 7. Operatorlar
 
@@ -403,7 +411,7 @@ Qaydalar:
 | `təsadüfi(a, b)` | `a` ilə `b` arasında təsadüfi tam ədəd (hər ikisi daxil) | `təsadüfi(1, 6)` |
 | `yuvarla(x, n)` | `x`-i vergüldən sonra `n` rəqəmə qədər yuvarlaqlaşdırır (`n` verilməsə 0) | `yuvarla(2.567, 1)` → `2.6` |
 | `əlavə_et(siyahı, x)` | siyahının sonuna `x` əlavə edir | `əlavə_et(s, 5)` |
-| `sil(siyahı, n)` | siyahının `n`-ci elementini silir və onu qaytarır | `sil(s, 1)` |
+| `sil(siyahı, n)` | siyahının `n` nömrəli elementini silir və onu qaytarır | `sil(s, 0)` |
 | `sırala(siyahı)` | sıralanmış **yeni** siyahı qaytarır (Azərbaycan əlifbası ilə) | `sırala(["ü", "u", "ç"])` → `["ç", "u", "ü"]` |
 | `açarlar(lüğət)` | lüğətin açarlarının siyahısı | `açarlar({"a": 1})` → `["a"]` |
 | `kiçik_hərf(m)` | mətni kiçik hərflə yazır (`İ` → `i`, `I` → `ı`) | `kiçik_hərf("İLK")` → `"ilk"` |
@@ -414,7 +422,8 @@ Qaydalar:
 
 ## 14. Siyahı və lüğətlə iş: əlavə qaydalar
 
-- Siyahıda olmayan yerə müraciət xətadır: 3 elementli siyahının `[4]`-ü və ya `[0]`-ı yoxdur (bax: xəta [X402](#x402)).
+- Siyahıda olmayan yerə müraciət xətadır: 3 elementli siyahının yerləri `[0]`, `[1]`, `[2]`-dir,
+  `[3]` və ya `[-1]` yoxdur (bax: xəta [X402](#x402)). Sonuncu element: `s[uzunluq(s) - 1]`.
 - Lüğətdə olmayan açarı oxumaq xətadır (bax: xəta [X403](#x403)). Yoxlamaq üçün: `əgər açar içində lüğət:`.
 - Lüğətə yeni açar yazmaq olar: `lüğət["yeni"] = 1`.
 - `hər biri üçün` dövrü gedərkən həmin siyahıya element əlavə etmək və ya silmək olmaz.
@@ -445,6 +454,55 @@ Xəta növləri:
 | `X2xx` | ad xətası | proqram yoxlanarkən |
 | `X3xx` | tip xətası | proqram yoxlanarkən (bəzən icra zamanı) |
 | `X4xx` | icra xətası | proqram işləyərkən |
+
+Bütün kodlar:
+
+| Kod | Nə vaxt |
+|---|---|
+| X101 | blok açan sətrin sonunda iki nöqtə yoxdur |
+| X102 | blokun içi boşdur (sətirlər sağa çəkilməyib) |
+| X103 | girinti uyğun gəlmir və ya sətir səbəbsiz sağa çəkilib |
+| X104 | tanınmayan söz (məsələn, Azərbaycan hərfləri olmadan `eger`) |
+| X105 | açar söz şəkilçi ilə yazılıb (`yazın`) |
+| X106 | mətnin dırnağı və ya `{` bağlanmayıb |
+| X107 | kəsr ədəddə vergül (`2,5`) |
+| X108 | şərtdə bir bərabərlik işarəsi (`=` əvəzinə `==`) |
+| X109 | `«»`, `“”` və ya `'` dırnaqları |
+| X110 | Tab işarəsi |
+| X111 | gözlənilməyən söz və ya işarə |
+| X112 | mötərizə bağlanmayıb |
+| X113 | sətir heç nə etmir (`x + 1`) |
+| X114 | çox sözlü açar söz yarımçıqdır (`hər meyvə …`) |
+| X115 | `=` işarəsinin solunda dəyişən yoxdur |
+| X116 | funksiya başqa blokun içində yaradılıb |
+| X201 | belə dəyişən yoxdur |
+| X202 | dəyişən `dəyişən` sözü ilə yaradılmayıb |
+| X203 | eyni ad bu blokda artıq var |
+| X204 | ad açar sözdür, hazır funksiyadır və ya funksiyanın adıdır |
+| X205 | funksiyaya verilən dəyərlərin sayı səhvdir |
+| X206 | `qaytar` funksiyadan kənarda |
+| X207 | `dayan` / `növbəti` dövrdən kənarda |
+| X208 | dövrün dəyişəni dövrün içində dəyişdirilir |
+| X209 | belə funksiya yoxdur |
+| X301 | mətnlə ədəd (və ya başqa fərqli tiplər) toplanır |
+| X302 | əməl bu tiplə işləmir (`"a" * 2`, `1 < x < 10`) |
+| X303 | dəyişənin tipi dəyişdirilir |
+| X304 | şərt doğru/yanlış deyil |
+| X305 | heç vaxt bərabər ola bilməyən dəyərlər müqayisə olunur |
+| X306 | `və`, `və ya`, `deyil` doğru/yanlış olmayan dəyərlə |
+| X307 | funksiyaya, indeksə və ya `təkrarla`-ya səhv tipli dəyər |
+| X308 | ədədin və ya məntiqi dəyərin üzərində `hər biri üçün` |
+| X309 | siyahıya başqa tipli element |
+| X401 | mətn ədədə çevrilmir |
+| X402 | siyahıda belə yer yoxdur |
+| X403 | lüğətdə belə açar yoxdur |
+| X404 | sıfıra bölmə |
+| X405 | dövr dayanmır (onlayn redaktorda) |
+| X406 | icra zamanı tip xətası (tipi əvvəlcədən bilinməyən dəyərlərdə) |
+| X407 | `təkrarla` üçün mənfi və ya kəsr say |
+| X408 | funksiya özünü həddən artıq çox çağırıb |
+| X409 | hazır funksiyaya uyğunsuz ədəd (`təsadüfi(5, 1)`) |
+| X410 | bu mühitdə `soruş` işləmir |
 
 ### Nümunələr
 
@@ -752,17 +810,16 @@ Xəta X401 — yaş.lik, sətir 1, proqram işləyərkən
 
 ```lik
 dəyişən meyvələr = ["alma", "armud", "nar"]
-yaz meyvələr[4]
+yaz meyvələr[3]
 ```
 
 ```
 Xəta X402 — meyvə.lik, sətir 2, proqram işləyərkən
 
-  2 | yaz meyvələr[4]
-    |             ^^^
-  «meyvələr» siyahısında 3 element var, sən 4-cü yerdəkini istədin.
+  2 | yaz meyvələr[3]
+  Siyahıda 3 element var, onların yerləri: 0 … 2. Sən 3 nömrəli yeri istədin.
 
-  Məsləhət: yerlər 1-dən 3-ə qədərdir. Sonuncu element: meyvələr[uzunluq(meyvələr)]
+  Məsləhət: saymaq 0-dan başlayır. Sonuncu element: siyahı[uzunluq(siyahı) - 1]
 ```
 
 <a id="x403"></a>
@@ -843,12 +900,13 @@ Bu bölmə şagird üçün yox, kompilyatoru yazacaq proqramçılar üçündür.
   - `a / b`: `b` sıfırdan fərqli ədəd literalıdırsa → `a / b`; əks halda → `lik.böl(a, b)` (sıfıra bölməni yoxlayır);
   - `==`, `!=`: ədəd, mətn, məntiqi üçün → `===`, `!==`; siyahı və lüğət üçün → `lik.bərabər(a, b)`;
   - `və`, `və ya`, `deyil` → `&&`, `||`, `!`.
-- Siyahı və lüğət elementlərinə müraciət həmişə köməkçi ilə olur (1-dən sayma və sərhəd yoxlaması):
+- Siyahı və lüğət elementlərinə müraciət həmişə köməkçi ilə olur (sərhəd və açar yoxlaması):
   `s[i]` → `lik.al(s, i)`, `s[i] = x` → `lik.qoy(s, i, x);`.
 - `x içində s` → `lik.içində(x, s)`.
 - Mətn içində `{ifadə}` → şablon mətni (`` `…${…}…` ``). İfadə mətndirsə `${x}`, deyilsə `${lik.mətn(x)}`.
 - `təkrarla N dəfə:` → `for (let _t1 = 0; _t1 < N; _t1++)`. `N` literal deyilsə: `_n1 = lik.dəfə(N)` (mənfi və kəsr ədədi yoxlayır).
-- `hər biri üçün x içində aralıq(a, b):` → `for (let x = a; x <= b; x++)`.
+- Mənfi işarəsi: ədəddirsə `-x`, əks halda `lik.mənfi(x)`.
+- `hər biri üçün x içində aralıq(a, b):` (`a` və `b` tam ədəd literalıdırsa) → `for (let x = a; x <= b; x++)`.
   Siyahı və mətn üzərində → `for (const x of s)`; lüğət üzərində → `for (const x of Object.keys(s))`;
   tip bilinmirsə → `for (const x of lik.gəz(s))`.
 - `nə qədər ki` → `while`, `dayan` → `break`, `növbəti` → `continue`.
@@ -862,8 +920,8 @@ Bu bölmə şagird üçün yox, kompilyatoru yazacaq proqramçılar üçündür.
 
 Bu suallar hələ qəti həll olunmayıb. Bəzilərinə ilkin qərar verilib (qalın yazılıb), amma müzakirəyə açıqdır.
 
-1. **Siyahılar 1-dən sayılır.** Uşaq üçün təbiidir (Scratch və Lua da belədir), xəta mesajları da aydın olur.
-   Mənfi tərəfi: JavaScript-ə keçəndə 0-dan saymağa yenidən öyrəşmək lazım gələcək. Bəlkə 0-dan sayaq?
+1. ~~Siyahılar 1-dən, yoxsa 0-dan sayılsın?~~ **Həll olundu (2026-11-30): 0-dan.** Səbəb: JavaScript və əksər dillərlə
+   eynidir, şagird sonra başqa dilə keçəndə yenidən öyrəşməli olmur, JS çıxışı da sadə qalır.
 2. **`soruş` sinxron (`prompt()`) yoxsa asinxron olsun?** Brauzerin `prompt()` pəncərəsi çirkindir və redaktorun
    içində gözəl cavab qutusu göstərməyə imkan vermir. Asinxron olsa, `soruş` işlədən hər funksiya
    `async` olmalı, çağırışlar `await` ilə yazılmalıdır. Kompilyator bunu gizlədə bilər, amma JS çıxışı mürəkkəbləşir.

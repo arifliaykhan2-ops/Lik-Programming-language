@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 02-ad-sorusmaq.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 02-ad-sorusmaq.lik
 import * as lik from "lik/icra";
 
 // İstifadəçinin adını və yaşını soruşur, sonra onu salamlayır

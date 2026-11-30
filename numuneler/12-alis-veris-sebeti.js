@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 12-alis-veris-sebeti.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 12-alis-veris-sebeti.lik
 import * as lik from "lik/icra";
 
 // Sadə alış-veriş səbəti: qiymətlər lüğətdə, səbət siyahıda

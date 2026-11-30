@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 08-saitleri-say.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 08-saitleri-say.lik
 import * as lik from "lik/icra";
 
 // Sözdəki saitləri sayır. Azərbaycan dilində 9 sait var.

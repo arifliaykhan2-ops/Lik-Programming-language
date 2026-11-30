@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 06-vurma-cedveli.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 06-vurma-cedveli.lik
 import * as lik from "lik/icra";
 
 // Seçilmiş ədədin vurma cədvəli və kiçik cədvəl

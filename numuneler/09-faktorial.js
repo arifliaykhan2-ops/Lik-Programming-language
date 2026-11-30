@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 09-faktorial.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 09-faktorial.lik
 import * as lik from "lik/icra";
 
 // Faktorial: n! = 1 × 2 × ... × n

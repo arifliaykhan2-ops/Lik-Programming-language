@@ -12,7 +12,7 @@ JavaScript (`.js`). JavaScript faylları gələcək kompilyatorun hədəfidir; o
 | 04 | [Cüt, yoxsa tək](04-cut-tek.lik) | `əgər / yoxsa əgər / yoxsa`, `%` |
 | 05 | [Kalkulyator](05-kalkulyator.lik) | şərtlər, iç-içə blok |
 | 06 | [Vurma cədvəli](06-vurma-cedveli.lik) | `hər biri üçün`, `aralıq()`, iç-içə dövr |
-| 07 | [Siyahı ilə iş](07-siyahi.lik) | siyahı, 1-dən sayma, `əlavə_et`, `sil`, `sırala`, `içində` |
+| 07 | [Siyahı ilə iş](07-siyahi.lik) | siyahı, 0-dan sayma, `əlavə_et`, `sil`, `sırala`, `içində` |
 | 08 | [Saitləri say](08-saitleri-say.lik) | mətnin hərfləri üzərində dövr, `kiçik_hərf` |
 | 09 | [Faktorial](09-faktorial.lik) | `funksiya`, `qaytar`, rekursiya |
 | 10 | [Ədəd tapma oyunu](10-eded-tapma-oyunu.lik) | `nə qədər ki`, `təsadüfi()` |

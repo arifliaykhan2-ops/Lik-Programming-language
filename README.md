@@ -40,15 +40,39 @@ Proqramlaşdırma öyrənən uşaq eyni anda iki çətinliklə qarşılaşır: *
 
 İlk auditoriya: **proqramlaşdırmanı öyrənən məktəblilər və tələbələr**, onların müəllimləri.
 
+## Sına
+
+[Node.js](https://nodejs.org) 22.18 və ya daha yeni versiya lazımdır.
+
+```bash
+git clone https://github.com/arifliaykhan2-ops/Lik-Programming-language.git
+cd Lik-Programming-language
+npm install
+npm run lik -- işlət numuneler/10-eded-tapma-oyunu.lik
+```
+
+Terminal əmrləri:
+
+| Əmr | Nə edir |
+|---|---|
+| `lik işlət fayl.lik` | proqramı işə salır |
+| `lik çevir fayl.lik` | yanında `fayl.js` yazır |
+| `lik yoxla fayl.lik` | yalnız xətaları yoxlayır |
+
 ## Vəziyyət
 
-Layihə **1-ci mərhələdədir: dilin dizaynı**. Kompilyator hələ yoxdur.
+| Mərhələ | Vəziyyət |
+|---|---|
+| 1. Dilin dizaynı | hazırdır |
+| 2. Kompilyator (TypeScript) | **hazırdır**: lexer, parser, yoxlayıcı, JavaScript generatoru, icra kitabxanası, `lik` əmri, 109 test |
+| 3. Onlayn redaktor | növbəti |
 
 | Sənəd | Nə var |
 |---|---|
 | [docs/dil-qaydalari.md](docs/dil-qaydalari.md) | dilin bütün qaydaları, xəta mesajları, açıq suallar |
-| [numuneler/](numuneler/) | 13 nümunə proqram (`.lik`) və onların JavaScript qarşılığı (`.js`) |
-| [docs/plan.md](docs/plan.md) | növbəti mərhələlər: kompilyator, onlayn redaktor, veb əmrləri, AI köməkçisi |
+| [numuneler/](numuneler/) | 13 nümunə proqram (`.lik`) və kompilyatorun onlardan yazdığı JavaScript (`.js`) |
+| [docs/plan.md](docs/plan.md) | növbəti mərhələlər: onlayn redaktor, veb əmrləri, AI köməkçisi |
+| [src/](src/) | kompilyatorun kodu |
 
 ## Necə kömək etmək olar?
 
@@ -70,7 +94,10 @@ school and university students who are learning to code. Keywords are fixed word
 message explains *where*, *what* and *how to fix it* in plain Azerbaijani.
 Lik programs compile to readable JavaScript and run in the browser.
 
-Status: **phase 1 — language design**. See [docs/dil-qaydalari.md](docs/dil-qaydalari.md)
-(language rules), [numuneler/](numuneler/) (13 example programs with their JavaScript
-equivalents) and [docs/plan.md](docs/plan.md) (roadmap: TypeScript compiler, online editor,
-web commands, AI assistant). Licensed under MIT.
+Status: the language design and the **TypeScript compiler** are done (lexer, parser,
+type checker, JavaScript generator, runtime, `lik` CLI, 109 tests). Try it with
+`npm install && npm run lik -- işlət numuneler/01-salam-dunya.lik`.
+See [docs/dil-qaydalari.md](docs/dil-qaydalari.md) (language rules),
+[numuneler/](numuneler/) (13 example programs with their compiled JavaScript) and
+[docs/plan.md](docs/plan.md) (roadmap: online editor, web commands, AI assistant).
+Licensed under MIT.

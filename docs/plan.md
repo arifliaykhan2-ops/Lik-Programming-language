@@ -3,14 +3,24 @@
 | Mərhələ | Nə | Vəziyyət |
 |---|---|---|
 | 1 | Dilin dizaynı, qaydalar, nümunələr | **hazırdır** (bu repo) |
-| 2 | TypeScript kompilyatoru | növbəti |
-| 3 | Onlayn redaktor | |
+| 2 | TypeScript kompilyatoru | **hazırdır** (`src/`, `test/`) |
+| 3 | Onlayn redaktor | növbəti |
 | 4 | Veb əmrləri | |
 | 5 | AI köməkçisi | |
 
 ---
 
-## 2. Kompilyator (TypeScript)
+## 2. Kompilyator (TypeScript) — hazırdır
+
+> **Görülən iş (2026-11-30).** Aşağıdakı hissələrin hamısı yazılıb. Fayl adları:
+> `src/lexer.ts`, `src/parser.ts`, `src/checker.ts` (yoxlayıcı), `src/generator.ts`, `src/icra.ts`,
+> `src/errors.ts` (xəta formatı), `src/run.ts`, `src/cli.ts`. Xəta mesajları kataloq faylında deyil,
+> xətanın tutulduğu yerdədir; kodların siyahısı qaydalar sənədinin 15-ci bölməsindədir.
+> Hələ edilməyənlər: source map faylı (icra xətalarının sətri yığın izindən tapılır),
+> sonsuz dövr qoruyucusu X405 (redaktorla birlikdə gələcək).
+>
+> Yoxlama: `npm run verify` (tip yoxlaması + 109 test). Testlər: hər nümunə yanındakı `.js` ilə
+> hərfbəhərf eyni çıxmalıdır, hər xəta kodunun öz testi var.
 
 Məqsəd: `.lik` faylını oxuyub [qaydalardakı](dil-qaydalari.md#16-javascript-ə-çevrilmə-kompilyator-üçün-qeydlər)
 kimi oxunaqlı JavaScript yazan kompilyator. Kompilyator həm Node-da (terminal), həm brauzerdə (redaktor) işləməlidir,
@@ -51,8 +61,8 @@ Testlər:
 - Hər xəta kodu üçün ən azı bir test: səhv proqram → gözlənilən mesaj (sətir, sütun, mətn).
 - İcra testləri: nümunələri hazır cavablarla (`soruş`) işə salıb ekran çıxışını müqayisə etmək.
 
-Başlamazdan əvvəl həll olunmalı açıq suallar: 1-dən sayma, `soruş`-un sinxron/asinxron olması, tiplərin sərtliyi
-(bax: [Açıq suallar](dil-qaydalari.md#17-açıq-suallar), 1, 2, 8, 9).
+Həll olunan açıq sual: siyahılar 0-dan sayılır. Redaktordan əvvəl həll olunmalı: `soruş`-un sinxron/asinxron olması
+(bax: [Açıq suallar](dil-qaydalari.md#17-açıq-suallar), 2).
 
 ## 3. Onlayn redaktor
 

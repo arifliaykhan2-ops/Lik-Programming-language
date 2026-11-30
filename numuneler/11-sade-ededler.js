@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 11-sade-ededler.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 11-sade-ededler.lik
 import * as lik from "lik/icra";
 
 // 2-dən 50-yə qədər sadə ədədləri tapır.

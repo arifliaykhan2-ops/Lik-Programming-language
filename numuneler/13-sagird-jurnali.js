@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 13-sagird-jurnali.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 13-sagird-jurnali.lik
 import * as lik from "lik/icra";
 
 // Sinif jurnalı: orta bal, ən yüksək bal və «5» alanlar

@@ -1,0 +1,41 @@
+{
+  "name": "lik",
+  "version": "0.1.0",
+  "description": "Azərbaycan dilində proqramlaşdırma dili: ana dildə kod yaz, JavaScript-ə çevrilsin.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arifliaykhan2-ops/Lik-Programming-language.git"
+  },
+  "keywords": [
+    "programming-language",
+    "azerbaijani",
+    "education",
+    "compiler"
+  ],
+  "bin": {
+    "lik": "dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./icra": "./dist/icra.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "verify": "npm run typecheck && npm test",
+    "lik": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}

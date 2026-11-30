@@ -2,16 +2,16 @@
 dəyişən meyvələr = ["nar", "üzüm", "alma", "çiyələk"]
 
 yaz "Siyahıda", uzunluq(meyvələr), "meyvə var."
-yaz "Birinci meyvə:", meyvələr[1]
+yaz "Birinci meyvə:", meyvələr[0]
 
 əlavə_et(meyvələr, "heyva")
 yaz "Heyva əlavə olundu:", meyvələr
 
-meyvələr[2] = "gilas"
+meyvələr[1] = "gilas"
 yaz "İkinci meyvəni dəyişdik:", meyvələr
 
 əgər "nar" içində meyvələr:
-    dəyişən silinən = sil(meyvələr, 1)
+    dəyişən silinən = sil(meyvələr, 0)
     yaz "Silindi:", silinən
 
 # «sırala» Azərbaycan əlifbasını bilir: ç c-dən sonra gəlir

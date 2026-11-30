@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 05-kalkulyator.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 05-kalkulyator.lik
 import * as lik from "lik/icra";
 
 // Sadə kalkulyator: iki ədəd və əməl soruşur

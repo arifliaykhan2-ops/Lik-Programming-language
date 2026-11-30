@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 03-ulduz-ucbucagi.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 03-ulduz-ucbucagi.lik
 import * as lik from "lik/icra";
 
 // Ulduzlardan üçbucaq çəkir

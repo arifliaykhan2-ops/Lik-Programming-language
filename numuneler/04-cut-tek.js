@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 04-cut-tek.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 04-cut-tek.lik
 import * as lik from "lik/icra";
 
 // Ədədin cüt, yoxsa tək olduğunu tapır

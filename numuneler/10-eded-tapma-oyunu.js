@@ -1,4 +1,4 @@
-// Lik kompilyatorunun gözlənilən çıxışı: 10-eded-tapma-oyunu.lik
+// Bu fayl Lik kompilyatoru ilə yaradılıb: 10-eded-tapma-oyunu.lik
 import * as lik from "lik/icra";
 
 // Kompüter 1-dən 100-ə qədər bir ədəd tutur, sən onu tapırsan
